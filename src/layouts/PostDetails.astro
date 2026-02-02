@@ -33,7 +33,23 @@ const {
   timezone,
   tags,
   hideEditPost,
-} = post.data;
+  // Champs spécifiques events
+  eventDate,
+  eventEndDate,
+  location,
+  registrationLink,
+  // Champs spécifiques workshops
+  workshopDate,
+  duration,
+  level,
+  materials,
+  // Champs spécifiques technical
+  difficulty,
+  readingTime,
+} = post.data as any;
+
+// Détecter le type de collection
+const collection = post.collection;
 
 const { Content } = await render(post);
 
@@ -103,10 +119,130 @@ const nextPost =
         class:list={[
           "max-sm:hidden",
           { hidden: !SITE.editPost.enabled || hideEditPost },
-        ]}>|</span
-      >
+        ]}>|
+      </span>
       <EditPost {hideEditPost} {post} class="max-sm:hidden" />
     </div>
+
+    {/* Informations spécifiques selon la collection */}
+    {collection === "events" && (
+      <div class="my-4 p-4 bg-muted rounded-lg border border-border">
+        <h3 class="text-sm font-semibold text-muted-foreground mb-2">📅 Détails de l'événement</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+          {eventDate && (
+            <div>
+              <span class="font-medium">Date :</span>{" "}
+              {new Date(eventDate).toLocaleDateString("fr-FR", {
+                weekday: "long",
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              })}
+            </div>
+          )}
+          {eventEndDate && (
+            <div>
+              <span class="font-medium">Fin :</span>{" "}
+              {new Date(eventEndDate).toLocaleDateString("fr-FR", {
+                weekday: "long",
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              })}
+            </div>
+          )}
+          {location && (
+            <div>
+              <span class="font-medium">📍 Lieu :</span> {location}
+            </div>
+          )}
+          {registrationLink && (
+            <div>
+              <a 
+                href={registrationLink} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="text-accent hover:underline"
+              >
+                📝 S'inscrire →
+              </a>
+            </div>
+          )}
+        </div>
+      </div>
+    )}
+
+    {collection === "workshops" && (
+      <div class="my-4 p-4 bg-muted rounded-lg border border-border">
+        <h3 class="text-sm font-semibold text-muted-foreground mb-2">🎓 Détails de l'atelier</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+          {workshopDate && (
+            <div>
+              <span class="font-medium">Date :</span>{" "}
+              {new Date(workshopDate).toLocaleDateString("fr-FR", {
+                weekday: "long",
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              })}
+            </div>
+          )}
+          {duration && (
+            <div>
+              <span class="font-medium">⏱️ Durée :</span> {duration}
+            </div>
+          )}
+          {level && (
+            <div>
+              <span class="font-medium">📊 Niveau :</span>{" "}
+              <span class:list={[
+                "px-2 py-0.5 rounded text-xs font-medium",
+                level === "beginner" && "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200",
+                level === "intermediate" && "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200",
+                level === "advanced" && "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200",
+              ]}>
+                {level === "beginner" && "Débutant"}
+                {level === "intermediate" && "Intermédiaire"}
+                {level === "advanced" && "Avancé"}
+              </span>
+            </div>
+          )}
+          {materials && (
+            <div>
+              <span class="font-medium">📚 Matériaux :</span> {materials}
+            </div>
+          )}
+        </div>
+      </div>
+    )}
+
+    {collection === "technical" && (
+      <div class="my-4 p-4 bg-muted rounded-lg border border-border">
+        <h3 class="text-sm font-semibold text-muted-foreground mb-2">🔧 Informations techniques</h3>
+        <div class="flex flex-wrap gap-4 text-sm">
+          {difficulty && (
+            <div>
+              <span class="font-medium">Niveau :</span>{" "}
+              <span class:list={[
+                "px-2 py-0.5 rounded text-xs font-medium",
+                difficulty === "beginner" && "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200",
+                difficulty === "intermediate" && "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200",
+                difficulty === "advanced" && "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200",
+              ]}>
+                {difficulty === "beginner" && "Débutant"}
+                {difficulty === "intermediate" && "Intermédiaire"}
+                {difficulty === "advanced" && "Avancé"}
+              </span>
+            </div>
+          )}
+          {readingTime && (
+            <div>
+              <span class="font-medium">⏱️ Temps de lecture :</span> {readingTime}
+            </div>
+          )}
+        </div>
+      </div>
+    )}
     <article
       id="article"
       class="app-prose mt-8 w-full max-w-app prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)"
@@ -119,7 +255,7 @@ const nextPost =
     <EditPost class="sm:hidden" {hideEditPost} {post} />
 
     <ul class="mt-4 mb-8 flex flex-wrap gap-4 sm:my-8">
-      {tags.map(tag => <Tag tag={slugifyStr(tag)} tagName={tag} size="sm" />)}
+      {tags.map((tag: string) => <Tag tag={slugifyStr(tag)} tagName={tag} size="sm" />)}
     </ul>
 
     <BackToTopButton />
