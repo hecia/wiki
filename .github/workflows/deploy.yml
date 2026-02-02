@@ -1,10 +1,12 @@
-name: Build and Push Docker Image - HEC IA Wiki
+name: Deploy Docker Image
 
 on:
   push:
     branches:
       - main
       - master
+  workflow_dispatch:
+    
   
 jobs:
   deploy:
