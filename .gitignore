@@ -27,3 +27,12 @@ pnpm-debug.log*
 
 public/pagefind
 SETUP.md
+
+# TinaCMS
+.tina/__generated__
+admin
+PLAN.md
+QUICKSTART.md
+TINA.md
+.pnpm-store
+.hist
