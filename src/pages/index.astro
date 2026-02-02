@@ -27,10 +27,19 @@ const featuredWorkshops = sortedWorkshops.filter(({ data }) => data.featured);
 const featuredNews = sortedNews.filter(({ data }) => data.featured);
 const featuredTechnical = sortedTechnical.filter(({ data }) => data.featured);
 
-const recentEvents = sortedEvents.slice(0, SITE.postPerIndex);
-const recentWorkshops = sortedWorkshops.slice(0, SITE.postPerIndex);
-const recentNews = sortedNews.slice(0, SITE.postPerIndex);
-const recentTechnical = sortedTechnical.slice(0, SITE.postPerIndex);
+// Exclure les featured des recent pour éviter les doublons
+const recentEvents = sortedEvents
+  .filter(event => !featuredEvents.find(f => f.id === event.id))
+  .slice(0, SITE.postPerIndex);
+const recentWorkshops = sortedWorkshops
+  .filter(workshop => !featuredWorkshops.find(f => f.id === workshop.id))
+  .slice(0, SITE.postPerIndex);
+const recentNews = sortedNews
+  .filter(newsItem => !featuredNews.find(f => f.id === newsItem.id))
+  .slice(0, SITE.postPerIndex);
+const recentTechnical = sortedTechnical
+  .filter(tech => !featuredTechnical.find(f => f.id === tech.id))
+  .slice(0, SITE.postPerIndex);
 ---
 
 <Layout>
